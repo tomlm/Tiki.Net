@@ -1,3 +1,5 @@
+using Patina;
+
 namespace Tiki.IO;
 
 /// <summary>
@@ -36,7 +38,7 @@ public sealed class TikiStream : Stream, IAsyncDisposable
     public static TikiStream Create(string filePath)
     {
         var fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
-        return new TikiStream(fileStream, ownsStream: true);
+        return new TikiStream(Own.Give(fileStream), ownsStream: true);
     }
 
     public override bool CanRead => _innerStream.CanRead;

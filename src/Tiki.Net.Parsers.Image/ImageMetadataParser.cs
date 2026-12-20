@@ -83,8 +83,7 @@ public sealed class ImageMetadataParser : AbstractParser
                 }
                 else if (directory is GpsDirectory gps)
                 {
-                    var location = gps.GetGeoLocation();
-                    if (location != null)
+                    if (gps.GetGeoLocation() is { } location)
                     {
                         latitude = location.Latitude;
                         longitude = location.Longitude;
