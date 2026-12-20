@@ -72,13 +72,13 @@ public class TextParserTests
     [Test]
     public async Task ParseAsync_CancellationToken_Respected()
     {
-        var cts = new CancellationTokenSource();
+        using var cts = new CancellationTokenSource();
         cts.Cancel();
 
         var text = "Some content";
         using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(text));
 
-        Assert.ThrowsAsync<TaskCanceledException>(
+        await Assert.ThrowsAsync<TaskCanceledException>(
             async () => await _parser.ParseAsync(stream, cancellationToken: cts.Token));
     }
 }

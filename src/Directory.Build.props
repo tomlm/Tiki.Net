@@ -19,6 +19,11 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
 
+  <!-- Ownership analysis for every project. A development dependency: nothing of it reaches consumers. -->
+  <ItemGroup>
+    <PackageReference Include="Patina.NET" Version="4.0.0" PrivateAssets="all" />
+  </ItemGroup>
+
   <ItemGroup>
     <None Include="../../icon.png" Pack="true" PackagePath="" />
   </ItemGroup>
